@@ -12,6 +12,18 @@ MOWEN is a full-stack blog + IM chat system (forked from POETIZE). Three package
 | `mowen-im-ui/` | Vue 3 + Element Plus + Naive UI | 9529 | IM/chat frontend |
 | `mowen-server/` | Spring Boot 2.7 + MyBatis-Plus | 9528 | Java backend |
 
+## Documentation
+
+Each subproject contains its own documentation:
+
+| File | Purpose |
+|---|---|
+| `*/README.md` | Project overview, quick start, structure, features |
+| `*/CODING_STANDARDS.md` | Coding standards, naming conventions, architecture rules |
+| `*/CONTRIBUTING.md` | Branch strategy, dev flow, PR process, review criteria |
+
+Before generating any code or documentation for a subproject, you MUST read its `CODING_STANDARDS.md`. When the task involves project-wide conventions or contribution workflow, also read `CONTRIBUTING.md`. When the task involves user-facing setup, deployment, or feature overview, also read `README.md`.
+
 ## Commands
 
 ### Frontend (both packages)
@@ -38,6 +50,20 @@ mvn package          # builds poetry-web/target/mowen-server.jar
 ```
 
 Prerequisites: MySQL running, database `mowen` created, SQL imported from `mowen-server/sql/mowen.sql`. Edit `application.yml` datasource to point to your MySQL instance.
+
+## Coding Standards Enforcement
+
+When writing code for any subproject:
+
+1. **Read first**: Open the subproject's `CODING_STANDARDS.md` before generating or modifying any code.
+2. **Follow conventions**: Use the specified file naming, directory layout, API patterns, security rules, and Git commit format from that document.
+3. **No improvisation**: Do not invent alternate structures, naming schemes, or frameworks that conflict with the standards.
+4. **Self-check**: Before finalizing output, verify the generated code aligns with the project's layered architecture, naming rules, and safety requirements documented in `CODING_STANDARDS.md`.
+
+When writing documentation:
+
+1. **Read `CONTRIBUTING.md`** if the content involves branch strategy, PR流程, review criteria, or submission standards.
+2. **Read `README.md`** if the content involves project overview, quick start, deployment, or feature descriptions.
 
 ## Key Gotchas
 
