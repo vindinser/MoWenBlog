@@ -1,63 +1,96 @@
 <template>
   <div class="login-page" :style="pageStyle">
-    <div class="login-card">
-      <div class="card-glow"></div>
-      <div class="card-header">
-        <div class="site-avatar">
-          <el-avatar :size="56" :src="webInfoStore.webInfo.avatar || ''" />
+    <!-- 背景装饰光斑 -->
+    <div class="page-orb orb-left" />
+    <div class="page-orb orb-right" />
+
+    <div class="login-shell">
+      <!-- 品牌区 -->
+      <section class="brand-panel">
+        <div class="brand-orb orb-1" />
+        <div class="brand-orb orb-2" />
+
+        <div class="brand-content">
+          <div class="brand-logo">
+            <el-avatar :size="54" :src="webInfoStore.webInfo.avatar || ''">M</el-avatar>
+          </div>
+          <h1 class="brand-name">MOWEN</h1>
+          <p class="brand-slogan">记录生活 · 分享代码</p>
+
+          <ul class="brand-points">
+            <li>
+              <span class="point-icon"><el-icon><Lock /></el-icon></span>
+              <span>加密传输，安全可靠</span>
+            </li>
+            <li>
+              <span class="point-icon"><el-icon><Odometer /></el-icon></span>
+              <span>一站式后台管理</span>
+            </li>
+            <li>
+              <span class="point-icon"><el-icon><Document /></el-icon></span>
+              <span>文章 · 评论 · 分类 · 资源</span>
+            </li>
+          </ul>
         </div>
-        <h2 class="site-title">MOWEN 后台管理</h2>
-        <p class="site-subtitle">欢迎回来，管理员</p>
-      </div>
 
-      <el-form ref="formRef" :model="form" :rules="rules" class="login-form" @keyup.enter="handleLogin">
-        <el-form-item prop="account">
-          <el-input
-            v-model="form.account"
-            placeholder="请输入账号"
-            size="large"
-            class="login-input"
-          >
-            <template #prefix>
-              <el-icon><User /></el-icon>
-            </template>
-          </el-input>
-        </el-form-item>
-        <el-form-item prop="password">
-          <el-input
-            v-model="form.password"
-            type="password"
-            placeholder="请输入密码"
-            size="large"
-            show-password
-            class="login-input"
-          >
-            <template #prefix>
-              <el-icon><Lock /></el-icon>
-            </template>
-          </el-input>
-        </el-form-item>
-        <el-form-item>
-          <el-button
-            type="primary"
-            size="large"
-            class="login-btn"
-            :loading="loading"
-            @click="handleLogin"
-          >
-            登 录
-          </el-button>
-        </el-form-item>
-      </el-form>
+        <div class="brand-footer">MOWEN Blog &copy; 2026</div>
+      </section>
 
-      <div class="card-footer">
-        <span>MOWEN Blog &copy; 2026</span>
-      </div>
-    </div>
+      <!-- 表单区 -->
+      <section class="form-panel">
+        <div class="form-head">
+          <h2>欢迎回来</h2>
+          <p>登录 MOWEN 后台管理系统</p>
+        </div>
 
-    <!-- 装饰粒子 -->
-    <div class="particles">
-      <span v-for="i in 20" :key="i" :style="particleStyle(i)"></span>
+        <el-form
+          ref="formRef"
+          :model="form"
+          :rules="rules"
+          class="login-form"
+          @keyup.enter="handleLogin"
+        >
+          <el-form-item prop="account">
+            <el-input
+              v-model="form.account"
+              placeholder="请输入账号"
+              size="large"
+              class="login-input"
+            >
+              <template #prefix>
+                <el-icon><User /></el-icon>
+              </template>
+            </el-input>
+          </el-form-item>
+          <el-form-item prop="password">
+            <el-input
+              v-model="form.password"
+              type="password"
+              placeholder="请输入密码"
+              size="large"
+              show-password
+              class="login-input"
+            >
+              <template #prefix>
+                <el-icon><Lock /></el-icon>
+              </template>
+            </el-input>
+          </el-form-item>
+          <el-form-item class="login-action">
+            <el-button
+              type="primary"
+              size="large"
+              class="login-btn"
+              :loading="loading"
+              @click="handleLogin"
+            >
+              登 录
+            </el-button>
+          </el-form-item>
+        </el-form>
+
+        <div class="form-footer">MOWEN Blog &copy; 2026</div>
+      </section>
     </div>
   </div>
 </template>
@@ -65,7 +98,7 @@
 <script setup lang="ts">
   /**
    * 管理员登录页
-   * @description 账号密码登录，AES 加密传输，登录后跳转重定向地址
+   * @description 左右分栏品牌卡，账号密码登录，AES 加密传输，登录后跳转重定向地址
    * @author ZhangShuang
    * @date 2026-12-29
    */
@@ -75,7 +108,7 @@
   import { useWebInfoStore } from '@/stores/webInfo';
   import { useSysConfigStore } from '@/stores/sysConfig';
   import { ElMessage } from 'element-plus';
-  import { User, Lock } from '@element-plus/icons-vue';
+  import { User, Lock, Odometer, Document } from '@element-plus/icons-vue';
   import type { FormInstance } from 'element-plus';
 
   const router = useRouter();
@@ -106,29 +139,6 @@
     }
     return {};
   });
-
-  /**
-   * 生成装饰粒子样式
-   * @param {number} i - 粒子序号
-   * @returns {object} 随机位置与动画样式
-   * @author ZhangShuang
-   * @date 2026-12-29
-   */
-  function particleStyle(i: number) {
-    const x = Math.random() * 100;
-    const y = Math.random() * 100;
-    const size = Math.random() * 4 + 2;
-    const delay = Math.random() * 5;
-    const duration = Math.random() * 10 + 10;
-    return {
-      left: `${x}%`,
-      top: `${y}%`,
-      width: `${size}px`,
-      height: `${size}px`,
-      animationDelay: `${delay}s`,
-      animationDuration: `${duration}s`
-    };
-  }
 
   /**
    * 执行管理员登录
@@ -170,12 +180,13 @@
 <style scoped>
   .login-page {
     position: relative;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 24px;
     overflow: hidden;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background: var(--app-gradient);
     background-size: 200% 200%;
     animation: gradientShift 15s ease infinite;
   }
@@ -187,157 +198,311 @@
     background-attachment: fixed;
   }
 
+  .login-page[style*='--bg-image']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+  }
+
   @keyframes gradientShift {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
   }
 
-  .login-card {
-    position: relative;
-    width: 400px;
-    max-width: 90vw;
-    padding: 48px 40px 32px;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(20px);
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
-    z-index: 1;
-    animation: cardIn 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  /* 背景装饰光斑 */
+  .page-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(10px);
   }
 
-  @keyframes cardIn {
-    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  .orb-left {
+    width: 380px;
+    height: 380px;
+    left: -120px;
+    bottom: -140px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 68%);
+    animation: drift 12s ease-in-out infinite;
+  }
+
+  .orb-right {
+    width: 320px;
+    height: 320px;
+    right: -100px;
+    top: -110px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 68%);
+    animation: drift 14s ease-in-out infinite reverse;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-24px) translateX(12px); }
+  }
+
+  .login-shell {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    min-height: 540px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 40px 90px rgba(23, 12, 64, 0.45);
+    animation: shellIn 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 1;
+  }
+
+  @keyframes shellIn {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  .card-glow {
-    position: absolute;
-    top: -2px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 4px;
-    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
-    border-radius: 0 0 4px 4px;
+  /* 品牌区 */
+  .brand-panel {
+    position: relative;
+    flex: 0 0 43%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 52px 42px;
+    background: linear-gradient(155deg, #6366f1 0%, #8b5cf6 55%, #a855f7 100%);
+    color: #fff;
+    overflow: hidden;
   }
 
-  .card-header {
-    text-align: center;
+  /* 点阵纹理 */
+  .brand-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .brand-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .orb-1 {
+    width: 240px;
+    height: 240px;
+    top: -80px;
+    right: -80px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent 68%);
+  }
+
+  .orb-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -70px;
+    left: -60px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 68%);
+  }
+
+  .brand-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand-logo {
+    margin-bottom: 20px;
+  }
+
+  .brand-logo :deep(.el-avatar) {
+    background: rgba(255, 255, 255, 0.16);
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    color: #fff;
+    font-weight: 700;
+    font-size: 22px;
+    box-shadow: 0 10px 26px rgba(23, 12, 64, 0.3);
+    backdrop-filter: blur(8px);
+  }
+
+  .brand-name {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 0 0 8px;
+  }
+
+  .brand-slogan {
+    font-size: 14px;
+    letter-spacing: 2px;
+    opacity: 0.88;
+    margin: 0 0 36px;
+  }
+
+  .brand-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .brand-points li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+  }
+
+  .point-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 15px;
+  }
+
+  .brand-footer {
+    position: absolute;
+    left: 42px;
+    bottom: 26px;
+    font-size: 12px;
+    opacity: 0.65;
+    z-index: 1;
+  }
+
+  /* 表单区 */
+  .form-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 52px 48px;
+    color: var(--app-text);
+  }
+
+  .form-head {
     margin-bottom: 32px;
   }
 
-  .site-avatar {
-    display: inline-block;
-    margin-bottom: 16px;
-  }
-
-  .site-avatar :deep(.el-avatar) {
-    border: 3px solid rgba(255, 255, 255, 0.8);
-    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
-  }
-
-  .site-title {
-    font-size: 24px;
+  .form-head h2 {
+    position: relative;
+    font-size: 27px;
     font-weight: 700;
-    color: #1a1a2e;
-    margin: 0 0 6px;
-    letter-spacing: 1px;
+    margin: 0 0 12px;
+    color: var(--app-text);
   }
 
-  .site-subtitle {
+  .form-head h2::after {
+    content: '';
+    display: block;
+    width: 38px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+  }
+
+  .form-head p {
     font-size: 14px;
-    color: #8c8c9e;
+    color: var(--app-text-secondary);
     margin: 0;
   }
 
   .login-form {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .login-input :deep(.el-input__wrapper) {
     border-radius: 12px;
-    padding: 4px 16px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    transition: box-shadow 0.3s;
+    padding: 4px 14px;
+    background: #f8fafc;
+    box-shadow: 0 0 0 1px #eef0f5 inset;
+    transition: box-shadow 0.25s, background 0.25s;
   }
 
   .login-input :deep(.el-input__wrapper:hover) {
-    box-shadow: 0 2px 12px rgba(102, 126, 234, 0.15);
+    box-shadow: 0 0 0 1px #c7d2fe inset;
   }
 
   .login-input :deep(.el-input__wrapper.is-focus) {
-    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.3), 0 2px 12px rgba(102, 126, 234, 0.15);
+    background: #fff;
+    box-shadow: 0 0 0 2px #c7d2fe inset, 0 0 0 4px rgba(99, 102, 241, 0.12);
   }
 
   .login-input :deep(.el-input__inner) {
-    height: 44px;
+    height: 46px;
     font-size: 15px;
   }
 
   .login-input :deep(.el-input__prefix .el-icon) {
-    color: #b0b0c0;
-    font-size: 18px;
+    color: #9ca3af;
+    font-size: 17px;
+  }
+
+  .login-action .el-form-item__content {
+    display: block;
   }
 
   .login-btn {
+    position: relative;
+    overflow: hidden;
     width: 100%;
     height: 48px;
     border-radius: 12px;
     font-size: 16px;
     font-weight: 600;
     letter-spacing: 4px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border: none;
-    transition: all 0.3s;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
   }
 
-  .login-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
-  }
-
-  .login-btn:active {
-    transform: translateY(0);
-  }
-
-  .card-footer {
-    text-align: center;
-    font-size: 12px;
-    color: #b0b0c0;
-    margin-top: 20px;
-  }
-
-  .particles {
+  .login-btn::after {
+    content: '';
     position: absolute;
     top: 0;
-    left: 0;
-    width: 100%;
+    left: -80%;
+    width: 50%;
     height: 100%;
-    pointer-events: none;
-    z-index: 0;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transition: left 0.55s ease;
   }
 
-  .particles span {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
-    animation: float linear infinite;
+  .login-btn:hover::after {
+    left: 130%;
   }
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
-    50% { transform: translateY(-20px) scale(1.5); opacity: 0.6; }
+  .form-footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--app-text-muted);
   }
 
-  @media (max-width: 480px) {
-    .login-card {
-      padding: 36px 24px 24px;
+  /* 移动端：只保留表单区 */
+  @media (max-width: 768px) {
+    .login-shell {
+      max-width: 420px;
+      min-height: unset;
     }
 
-    .site-title {
-      font-size: 20px;
+    .brand-panel {
+      display: none;
+    }
+
+    .form-panel {
+      padding: 38px 28px;
     }
   }
 </style>

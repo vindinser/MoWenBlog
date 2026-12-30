@@ -1,41 +1,47 @@
 <template>
-  <div class="admin-header my-between">
-    <div class="logo">后台管理</div>
-    <div class="header-right">
-      <div class="admin-index" @click="goHome">
-        <svg viewBox="0 0 1024 1024" width="25" height="25" style="vertical-align: -6px;">
-          <path d="M221.4 152.6h141.8V396h-141.8V152.6z" fill="#FAD996"></path>
-          <path d="M363.4 152.6c-9-16.6-138.2-14.2-142 0-3 11.4-23.6 287 15.8 182.4 10.4-27.4 22.6-47.6 37.2-78.6 10.6-22.6 22-42.4 32.6-54.4 16.6-18.6 18 9.6 33.6 22.6 41.6 34.4 31.8-55.6 22.8-72z" fill="#F9F8F7"></path>
-          <path d="M834.2 851c0 24.8-20.2 45-45 45H234.8c-24.8 0-45-20.2-45-45v-370h1.2l321.2-270 321.2 270h0.6l0.2 370z" fill="#FAD996"></path>
-          <path d="M833.4 481l-321.2-270-1.8 1.6V896h278.8c24.8 0 45-20.2 45-45l-0.2-370h-0.6z" fill="#F7C872"></path>
-          <path d="M62 548L432.6 166.2s81.2-90.6 171.8 0c79 79 343.6 400 343.6 400s-55.4 41-125.2 14.2c-37.8-14.4-118.2-68-133.4-150.8-11-60.2-45.8 29-60.8-38.2-9.4-42.2-67.2-96.6-67.2-96.6s-48.4-55.4-100.2 0c-13.8 14.8-11.4 134.6-44 128-26.4-5.2-20-105.6-27-81.2-9.6 33-25 61-54.4 47.2-33.2-15.6-42.4 79.6-64.8 112.8-17.2 25.4-23.8-45.8-40.4-29.2-21.2 21-2.4 94-39.4 108s-132.8-2-129.2-32.4z" fill="#F9F8F7"></path>
-          <path d="M512 126.2v144c28.8 1 49.4 24.6 49.4 24.6s57.8 54.4 67.2 96.6c15 67.2 49.8-22 60.8 38.2 15.2 82.8 95.6 136.4 133.4 150.8 69.8 26.8 125.2-14.2 125.2-14.2s-264.6-321-343.6-400c-33.2-33.2-65.2-42-92.4-40z" fill="#EFEBE8"></path>
-          <path d="M405.2 495h99.8v99.8h-99.8v-99.8zM405.2 609.2h99.8v99.8h-99.8v-99.8z" fill="#FB8A5D"></path>
-          <path d="M519 495h99.8v99.8h-99.8v-99.8zM519 609.2h99.8v99.8h-99.8v-99.8z" fill="#EA6D4B"></path>
-        </svg>
-        <span>&nbsp;首页</span>
+  <header class="admin-header">
+    <div class="header-left">
+      <div class="logo-mark">M</div>
+      <div class="logo-text">
+        MOWEN<span>后台管理</span>
       </div>
-      <el-dropdown placement="bottom">
-        <el-avatar class="user-avatar" :size="40" :src="adminStore.avatar" />
+    </div>
+
+    <div class="header-right">
+      <div class="header-action" @click="goHome">
+        <el-icon><HomeFilled /></el-icon>
+        <span>首页</span>
+      </div>
+      <div class="header-divider" />
+      <el-dropdown placement="bottom-end" trigger="click">
+        <div class="user-chip">
+          <el-avatar :size="34" :src="adminStore.avatar" />
+          <span class="user-name">{{ adminStore.username || '管理员' }}</span>
+          <el-icon class="user-arrow"><ArrowDown /></el-icon>
+        </div>
         <template #dropdown>
           <el-dropdown-menu>
-            <el-dropdown-item @click="handleLogout">退出</el-dropdown-item>
+            <el-dropdown-item @click="handleLogout">
+              <el-icon><SwitchButton /></el-icon>
+              退出登录
+            </el-dropdown-item>
           </el-dropdown-menu>
         </template>
       </el-dropdown>
     </div>
-  </div>
+  </header>
 </template>
 
 <script setup lang="ts">
   /**
    * 后台顶部导航栏
-   * @description 展示站点标题、首页入口与管理员头像下拉菜单
+   * @description 展示站点标识、首页入口与管理员用户下拉菜单
    * @author ZhangShuang
    * @date 2026-12-29
    */
   import { useRouter } from 'vue-router';
   import { useAdminStore } from '@/stores/admin';
+  import { HomeFilled, ArrowDown, SwitchButton } from '@element-plus/icons-vue';
 
   const router = useRouter();
   const adminStore = useAdminStore();
@@ -63,34 +69,114 @@
 <style scoped>
   .admin-header {
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
     height: 70px;
-    color: black;
-    background-color: #ebf1f6;
+    padding: 0 28px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 #eef0f5, 0 4px 16px rgba(31, 41, 55, 0.04);
+    z-index: 200;
   }
 
-  .admin-header .logo {
-    line-height: 70px;
-    margin-left: 70px;
-    font-size: 22px;
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 6px 14px rgba(102, 126, 234, 0.35);
+  }
+
+  .logo-text {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .logo-text span {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--app-text-secondary);
+    -webkit-text-fill-color: var(--app-text-secondary);
   }
 
   .header-right {
     display: flex;
-    justify-content: flex-end;
-    margin-right: 40px;
+    align-items: center;
+    gap: 12px;
   }
 
-  .admin-index {
-    height: 70px;
-    line-height: 70px;
-    font-size: 15px;
-    margin-right: 20px;
-    cursor: pointer;
-  }
-
-  .header-user-con {
+  .header-action {
     display: flex;
     align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--app-text-secondary);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .header-action:hover {
+    background: var(--app-primary-light);
+    color: var(--app-primary);
+  }
+
+  .header-divider {
+    width: 1px;
+    height: 22px;
+    background: var(--app-border);
+  }
+
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .user-chip:hover {
+    background: #f5f7ff;
+  }
+
+  .user-chip :deep(.el-avatar) {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #e0e7ff;
+  }
+
+  .user-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--app-text);
+  }
+
+  .user-arrow {
+    font-size: 12px;
+    color: var(--app-text-secondary);
   }
 </style>

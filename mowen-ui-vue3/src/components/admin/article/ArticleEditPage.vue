@@ -221,20 +221,24 @@
     margin-bottom: 20px;
     width: 100%;
     text-align: left;
-    background: #fdf6ec;
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+    color: var(--app-primary-dark);
     border: none;
-    height: 40px;
-    line-height: 40px;
-    font-size: 16px;
+    height: 42px;
+    line-height: 42px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    padding-left: 14px;
   }
 
   .table-td-thumb {
-    border-radius: 2px;
+    border-radius: 8px;
     width: 40px;
     height: 40px;
   }
 
   :deep(.el-form-item) {
-    margin-bottom: 40px;
+    margin-bottom: 24px;
   }
 </style>
