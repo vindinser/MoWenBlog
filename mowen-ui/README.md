@@ -126,6 +126,9 @@ mowen-ui/
 │   │   └── index.js                 # 路由定义、路由守卫
 │   ├── store/
 │   │   └── index.js                 # Vuex 全局状态
+│   ├── core/                        # 应用级核心模块（非组件非工具的基础设施）
+│   │   ├── copyright.js             # 浏览器控制台启动签名（dev 打印 ASCII art，prod 仅签名）
+│   │   └── watermark.js             # 全局水印（canvas 生成，body::after 平铺）
 │   └── utils/
 │       ├── request.js               # Axios 封装，统一带 token
 │       ├── constant.js              # 接口 baseURL、常量
@@ -139,7 +142,10 @@ mowen-ui/
 │       ├── twopeople.js             # 双人动效
 │       ├── mousedown.js             # 鼠标交互
 │       └── sakura.js                # 樱花动效
-└── vue.config.js                    # 端口 8090、gzip 压缩、关闭 sourceMap
+├── scripts/                        # 构建辅助脚本（webpack 插件、配置探测）
+│   ├── buildPrint.js               # dev 首编 banner + 重编进度行 + build 完成横幅
+│   └── detectLanHost.js            # 局域网 IPv4 探测（替代 default-gateway/wmic）
+└── vue.config.js                    # 端口 8090、gzip、局域网探测、终端打印接管
 ```
 
 ## 路由说明
@@ -204,6 +210,9 @@ mowen-ui/
 - `productionSourceMap: false`，生产环境不生成 sourceMap。
 - 后台路由带 `meta: { requiresAuth: true }`，未登录会重定向到 `/verify`。
 - 项目默认用户名密码见后端文档说明。
+- 终端输出：`npm run dev` 首次编译打印 ASCII banner + 青色 Local/Network 地址块，重编译仅打印进度行（`✈ ... 99%`）；`npm run build` 完成打印"打包成功了奥，去上线吧"。由 `scripts/buildPrint.js` 的 DevBannerPlugin/BuildBannerPlugin 接管，并屏蔽 vue-cli 每次编译重复打印的地址块。
+- 全局水印：启动即显示"墨问博客"（`src/core/watermark.js`，canvas 生成 + `body::after` 平铺，`pointer-events: none` 不影响交互）；水印文字由 sys_config 配置项 `adminWatermarkText` 控制，`store` 加载配置后实时更新，空值回退默认。
+- `scripts/detectLanHost.js` 用 `os.networkInterfaces()` 探测局域网 IPv4（Windows 上 `default-gateway` 依赖已移除的 `wmic`，会导致 vue-cli 的 Network 地址显示 unavailable）；换网络自动适配，无需改配置。
 
 ## 相关项目
 

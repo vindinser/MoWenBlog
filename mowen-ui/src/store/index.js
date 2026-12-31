@@ -1,5 +1,6 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
+import { setWatermark } from '../core/watermark'
 
 Vue.use(Vuex)
 
@@ -56,6 +57,8 @@ export default new Vuex.Store({
     loadSysConfig(state, sysConfig) {
       state.sysConfig = sysConfig;
       localStorage.setItem("sysConfig", JSON.stringify(sysConfig));
+      const watermarkText = sysConfig['adminWatermarkText'] || '墨问博客';
+      setWatermark(watermarkText);
     },
     loadCurrentAdmin(state, user) {
       state.currentAdmin = user;

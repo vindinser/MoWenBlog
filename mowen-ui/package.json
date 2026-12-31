@@ -1,6 +1,6 @@
 {
-  "name": "poetry-ui",
-  "version": "0.1.0",
+  "name": "mowen-ui",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "set NODE_OPTIONS=--openssl-legacy-provider & vue-cli-service serve",

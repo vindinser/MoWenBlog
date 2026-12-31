@@ -48,7 +48,18 @@
 - mutation 必须保持同步，异步逻辑放在 action 内。
 - 使用 `mapState` / `mapMutations` / `mapActions` 简化组件内引用。
 
-### 2.4 assets/
+### 2.4 core/
+
+- 应用级核心模块（非组件、非工具的基础设施），如 `copyright.js`（控制台签名）、`watermark.js`（全局水印）。
+- 模块为纯 JS，注册副作用在 `main.js` 显式调用或引入。
+
+### 2.5 scripts/
+
+- 构建辅助脚本（webpack 插件、配置探测），被 `vue.config.js` require。
+- **必须使用 `scripts/` 目录**：根 `.gitignore` 的 NetBeans 段忽略 `build/`，同名文件不会被 git 跟踪。
+- 终端打印由 `buildPrint.js` 的 DevBannerPlugin（dev 首编 banner + 重编进度行）/ BuildBannerPlugin（build 完成横幅）接管，替代 vue-cli 默认的重复输出。
+
+### 2.6 assets/
 
 - 图片资源按页面或功能拆分文件夹。
 - 全局样式放在 `assets/css/`，页面级样式写在组件 `<style scoped>` 中。
@@ -89,3 +100,6 @@
 - 图片资源优先压缩后上传，减小构建包体积。
 - `gzip` 已开启，后端或 CDN 需正确配置 `Content-Encoding: gzip`。
 - 生产关闭 sourceMap，禁止随意打开。
+- 后台样式隔离走 `assets/css/admin.css`（仅后台布局加载）+ `--admin-*` 令牌前缀，禁止与前台 `color.css` 变量混用。
+- 终端打印统一由 `scripts/buildPrint.js` 插件接管；禁止在业务代码里散写 `console.log`（仅 `core/copyright.js` 允许，并带 `/* eslint-disable no-console */`）。
+- 新增 sys_config 配置项（后台可配的键值）命名以 `admin*` 为前缀（如 `adminWatermarkText`、`adminLoginBgImages`），避免与既有配置键冲突。

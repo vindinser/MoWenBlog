@@ -74,6 +74,7 @@ When writing documentation:
 - **File storage**: defaults to Qiniu cloud (`store.type: qiniu`). Local storage requires Nginx proxy to serve files.
 - **Java 8 target** — `pom.xml` sets `<java.version>1.8</java.version>`. Do not bump to 17+ without migrating from `javax.*` to `jakarta.*`.
 - **Windows-only scripts** — the `set` in npm scripts is Windows cmd syntax. CI or Linux dev needs adjustment.
+- **`build/` 目录被 git 忽略** — 根 `.gitignore` 的 NetBeans 段忽略 `build/`，构建辅助脚本（webpack 插件、配置探测）放 `scripts/`。
 - **No CI/CD configured** — no `.github/workflows`, no `.gitlab-ci.yml`.
 - **Maven repo**: uses Huawei Cloud mirror (`mirrors.huaweicloud.com`), not Maven Central.
 

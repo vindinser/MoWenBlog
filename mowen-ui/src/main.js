@@ -7,6 +7,9 @@ import http from './utils/request'
 import common from './utils/common'
 import constant from './utils/constant'
 import mavonEditor from 'mavon-editor'
+// 引入核心模块（控制台打印 + 全局水印）
+import './core/copyright'
+import { setWatermark } from './core/watermark'
 //引入js
 import './utils/live2d'
 import './utils/title'
@@ -30,6 +33,9 @@ Vue.prototype.$common = common
 Vue.prototype.$constant = constant
 
 Vue.config.productionTip = false
+
+// 全局水印（默认"墨问博客"，sysConfig 加载后由 store/index.js 更新）
+setWatermark('墨问博客-张爽')
 
 new Vue({
   router,
