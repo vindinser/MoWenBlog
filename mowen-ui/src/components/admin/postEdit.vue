@@ -374,7 +374,6 @@
   }
 
   .table-td-thumb {
-    border-radius: 2px;
     width: 40px;
     height: 40px;
   }

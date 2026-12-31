@@ -1,48 +1,46 @@
 <template>
   <div class="sidebar">
-    <div @click="collapse()" style="color: rgb(96, 98, 102);cursor: pointer;background-color: #ebf1f6;display: flex">
-      <i class="el-icon-menu" style="margin: 14px;font-size: 17px"></i>
-      <div style="font-size: 15px;margin-top: 13px">折叠</div>
-    </div>
-    <el-menu class="sidebar-el-menu"
-             background-color="#ebf1f6"
-             text-color="#606266"
-             active-text-color="#20a0ff"
-             unique-opened
-             :default-active="$router.currentRoute.path"
-             router>
-      <template v-for="item in items">
-        <template v-if="isBoss || !item.isBoss">
-          <template v-if="item.subs">
-            <el-submenu :index="item.index" :key="item.index">
-              <template slot="title">
+    <div class="sidebar-scroll">
+      <el-menu class="sidebar-el-menu"
+               unique-opened
+               background-color="#ffffff"
+               text-color="#606266"
+               active-text-color="#4f46e5"
+               :default-active="$router.currentRoute.path"
+               router>
+        <template v-for="item in items">
+          <template v-if="isBoss || !item.isBoss">
+            <template v-if="item.subs">
+              <el-submenu :index="item.index" :key="item.index">
+                <template slot="title">
+                  <i :class="item.icon"></i>
+                  <span>{{ item.title }}</span>
+                </template>
+                <template v-for="subItem in item.subs">
+                  <el-submenu v-if="subItem.subs" :index="subItem.index" :key="subItem.index + '-submenu'">
+                    <template slot="title">
+                      <span>{{ subItem.title }}</span>
+                    </template>
+                    <el-menu-item v-for="threeItem in subItem.subs" :key="threeItem.index" :index="threeItem.index">
+                      <span>{{ threeItem.title }}</span>
+                    </el-menu-item>
+                  </el-submenu>
+                  <el-menu-item v-else :index="subItem.index" :key="subItem.index + '-item'">
+                    <span>{{ subItem.title }}</span>
+                  </el-menu-item>
+                </template>
+              </el-submenu>
+            </template>
+            <template v-else>
+              <el-menu-item :index="item.index" :key="item.index">
                 <i :class="item.icon"></i>
                 <span>{{ item.title }}</span>
-              </template>
-              <template v-for="subItem in item.subs">
-                <el-submenu v-if="subItem.subs" :index="subItem.index" :key="subItem.index">
-                  <template slot="title">
-                    {{ subItem.title }}
-                  </template>
-                  <el-menu-item v-for="threeItem in subItem.subs" :key="threeItem.index" :index="threeItem.index">
-                    {{ threeItem.title }}
-                  </el-menu-item>
-                </el-submenu>
-                <el-menu-item v-else :index="subItem.index" :key="subItem.index">
-                  {{ subItem.title }}
-                </el-menu-item>
-              </template>
-            </el-submenu>
-          </template>
-          <template v-else>
-            <el-menu-item :index="item.index" :key="item.index">
-              <i :class="item.icon"></i>
-              {{ item.title }}
-            </el-menu-item>
+              </el-menu-item>
+            </template>
           </template>
         </template>
-      </template>
-    </el-menu>
+      </el-menu>
+    </div>
   </div>
 </template>
 
@@ -50,7 +48,6 @@
   export default {
     data() {
       return {
-        isCollapse: this.$common.mobile(),
         isBoss: this.$store.state.currentAdmin.isBoss,
         items: [{
           icon: "el-icon-s-home",
@@ -120,47 +117,115 @@
     },
 
     mounted() {
-      this.collapse();
+
     },
 
-    methods: {
-      collapse() {
-        if (this.isCollapse) {
-          $(".sidebar").css("width", "44px");
-          $(".content-box").css("left", "44px");
-        } else {
-          $(".sidebar").css("width", "130px");
-          $(".content-box").css("left", "130px");
-        }
-        this.isCollapse = !this.isCollapse;
-      }
-    }
+    methods: {}
   }
 </script>
 
 <style scoped>
 
   .sidebar {
-    display: block;
+    display: flex;
+    flex-direction: column;
     position: absolute;
     left: 0;
     top: 70px;
     bottom: 0;
-    overflow-y: scroll;
-    width: 130px;
+    width: 150px;
+    background: var(--admin-card-bg);
+    border-right: 1px solid var(--admin-border);
+    transition: width .3s ease-in-out;
+    z-index: 100;
     user-select: none;
-    overflow-x: hidden;
+    overflow: hidden;
   }
 
-  .sidebar::-webkit-scrollbar {
+  .sidebar.collapsed {
+    width: 56px;
+  }
+
+  .sidebar-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 6px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
     width: 0;
   }
 
-  .sidebar > ul {
-    height: 100%;
+  .sidebar-el-menu >>> .el-menu {
+    border-right: none;
+    background: transparent;
   }
 
-  .sidebar-el-menu .el-menu-item {
-    padding: 0 10px !important;
+  .sidebar-el-menu >>> .el-menu-item {
+    height: 44px;
+    line-height: 44px;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    font-size: 14px;
+    padding: 0 8px !important;
+    transition: background .2s, color .2s;
   }
+
+  .sidebar-el-menu >>> .el-menu-item:hover {
+    background: #f5f7ff;
+  }
+
+  .sidebar-el-menu >>> .el-menu-item.is-active {
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    color: var(--admin-primary);
+    font-weight: 600;
+  }
+
+  .sidebar-el-menu >>> .el-menu-item i {
+    font-size: 18px;
+    margin-right: 6px;
+  }
+
+  .sidebar-el-menu >>> .el-submenu .el-submenu__title {
+    height: 44px;
+    line-height: 44px;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    font-size: 14px;
+    padding: 0 8px !important;
+  }
+
+  .sidebar-el-menu >>> .el-submenu .el-submenu__title:hover {
+    background: #f5f7ff;
+  }
+
+  .sidebar.collapsed .sidebar-el-menu >>> .el-menu-item,
+  .sidebar.collapsed .sidebar-el-menu >>> .el-submenu .el-submenu__title {
+    padding: 0 !important;
+    justify-content: center;
+  }
+
+  .sidebar.collapsed .sidebar-scroll {
+    padding: 10px 4px;
+  }
+
+  .sidebar.collapsed .sidebar-el-menu >>> .el-menu-item span,
+  .sidebar.collapsed .sidebar-el-menu >>> .el-submenu .el-submenu__title span {
+    display: none;
+  }
+
+  .sidebar-el-menu >>> .el-submenu .el-menu-item {
+    height: 40px;
+    line-height: 40px;
+    margin-bottom: 2px;
+    padding-left: 30px !important;
+  }
+
+  .sidebar-el-menu >>> .el-submenu .el-menu-item.is-active {
+    background: var(--admin-primary-light);
+    color: var(--admin-primary);
+    font-weight: 500;
+  }
+
 </style>

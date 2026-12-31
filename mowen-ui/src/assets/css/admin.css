@@ -1,0 +1,242 @@
+/**
+ * 后台管理专属样式层
+ * @description 仅在 admin.vue（后台布局壳）中引入，与博客前台样式完全隔离。
+ *              提供设计令牌 + Element UI 2.x 组件质感覆盖，参考 refactor 分支设计语言。
+ * @author ZhangShuang
+ * @date 2026-12-30
+ */
+
+:root {
+    /* 设计令牌（--admin- 前缀避免与前台 color.css 变量冲突） */
+    --admin-bg: #f4f6fb;
+    --admin-card-bg: #ffffff;
+    --admin-border: #eef0f5;
+    --admin-text: #1f2937;
+    --admin-text-secondary: #6b7280;
+    --admin-text-muted: #9ca3af;
+    --admin-primary: #6366f1;
+    --admin-primary-dark: #4f46e5;
+    --admin-primary-light: #eef2ff;
+    --admin-radius: 16px;
+    --admin-radius-sm: 10px;
+    --admin-shadow: 0 8px 28px rgba(31, 41, 55, 0.07);
+    --admin-shadow-sm: 0 2px 10px rgba(31, 41, 55, 0.05);
+    --admin-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* 后台页面卡片容器（admin-content 下每个页面根节点） */
+.admin-content > div {
+    background: var(--admin-card-bg);
+    border-radius: var(--admin-radius);
+    padding: 24px;
+    box-shadow: var(--admin-shadow);
+    border: 1px solid rgba(238, 240, 245, 0.9);
+    min-height: calc(100vh - 70px - 48px);
+}
+
+/* 工具栏 */
+.handle-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.handle-box .mrb10 {
+    margin: 0;
+}
+
+/* 按钮质感 */
+.el-button {
+    border-radius: var(--admin-radius-sm);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.el-button--primary {
+    background: var(--admin-gradient);
+    border: none;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.28);
+}
+
+.el-button--primary:hover,
+.el-button--primary:focus {
+    background: var(--admin-gradient);
+    filter: brightness(1.06);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.36);
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+.el-button--primary:active {
+    transform: translateY(0);
+    filter: brightness(0.98);
+}
+
+.el-button--primary.is-disabled,
+.el-button--primary.is-disabled:hover {
+    background: #c7d2fe;
+    box-shadow: none;
+    transform: none;
+    filter: none;
+}
+
+/* 输入框 / 文本域 / 选择器 */
+.el-input__inner,
+.el-textarea__inner {
+    border-radius: var(--admin-radius-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.el-input__inner:focus {
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.12);
+}
+
+/* 表格 */
+.el-table {
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+.el-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.el-table .cell {
+    line-height: 1.5;
+}
+
+.el-table__body tr:hover > td,
+.el-table__body tr:hover > td.el-table__cell {
+    background: #f5f7ff;
+}
+
+/* 表格内操作按钮（轻量化） */
+.el-table .el-button {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+/* 缩略图圆角（尺寸仍由各页面 scoped 样式控制） */
+.table-td-thumb {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+img.table-td-thumb,
+.el-image.table-td-thumb {
+    border-radius: 8px;
+}
+
+/* 分页 */
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.el-pagination .el-pager li {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.el-pagination .el-pager li:hover {
+    background: var(--admin-primary-light);
+    color: var(--admin-primary);
+}
+
+.el-pagination .el-pager li.active,
+.el-pagination .el-pager li.active:hover {
+    background: var(--admin-primary);
+    color: #fff;
+}
+
+/* 弹窗 */
+.el-dialog {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
+}
+
+.el-dialog__header {
+    margin-right: 0;
+    padding: 20px 24px 14px;
+    border-bottom: 1px solid #f3f4f8;
+    font-weight: 600;
+}
+
+.el-dialog__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--admin-text);
+}
+
+.el-dialog__body {
+    padding: 20px 24px;
+}
+
+.el-dialog__footer {
+    padding: 12px 24px 20px;
+    border-top: 1px solid #f3f4f8;
+}
+
+/* 下拉菜单（popper 挂载在 body，需全局样式） */
+.el-dropdown-menu {
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+.el-dropdown-menu__item {
+    border-radius: 8px;
+}
+
+/* 标签胶囊 */
+.el-tag {
+    border-radius: 999px;
+}
+
+/* 表单标签 */
+.el-form-item__label {
+    font-weight: 500;
+    color: var(--admin-text);
+}
+
+/* 内容区滚动条 */
+.admin-content::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+/* 看板娘不被后台头部/侧边栏遮挡（全局 z-index: 100 与侧边栏同级会互相压盖） */
+#waifu,
+#waifu-toggle,
+#waifu-tips {
+    z-index: 300;
+}
+
+.admin-content::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb {
+    background: #dfe3ec;
+    border-radius: 8px;
+}
+
+.admin-content::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #c7cbe0;
+}
+
+.admin-content::-webkit-scrollbar-track,
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}

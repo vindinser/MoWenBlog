@@ -151,11 +151,6 @@
 
 <style scoped>
 
-  .pagination {
-    margin: 20px 0;
-    text-align: right;
-  }
-
   .my-input >>> input::-webkit-inner-spin-button {
     appearance: none;
   }

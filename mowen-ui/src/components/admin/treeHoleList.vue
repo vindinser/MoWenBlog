@@ -123,16 +123,12 @@
     margin-bottom: 40px;
     width: 100%;
     text-align: left;
-    background: var(--lightYellow);
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
     border: none;
     height: 40px;
     line-height: 40px;
     font-size: 16px;
-    color: var(--black);
-  }
-
-  .pagination {
-    margin: 20px 0;
-    text-align: right;
+    color: var(--admin-primary-dark);
+    border-radius: 10px;
   }
 </style>

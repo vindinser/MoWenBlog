@@ -17,9 +17,9 @@
       <div>
         <div class="history-title">总览</div>
         <div>
-          <div style="margin: 0 auto;display: flex;justify-content: center">
+          <div class="stat-row">
             <div class="history-name" style="line-height: 35px">总访问量:</div>
-            <div style="color:var(--maxLightRed);font-weight: bold;font-size: 30px;line-height: 35px">
+            <div class="stat-num">
               {{historyInfo.ip_history_count}}
             </div>
           </div>
@@ -83,9 +83,9 @@
         <div class="history-title">今日访问</div>
         <div class="myCenter">
           <div>
-            <div style="margin: 0 auto;display: flex;justify-content: center">
+            <div class="stat-row">
               <div class="history-name" style="line-height: 35px">今日访问量：</div>
-              <div style="color:var(--maxLightRed);font-weight: bold;font-size: 30px;line-height: 35px">
+              <div class="stat-num">
                 {{historyInfo.ip_count_today}}
               </div>
             </div>
@@ -146,9 +146,9 @@
       <div>
         <div class="history-title">昨日访问</div>
         <div>
-          <div style="margin: 0 auto;display: flex;justify-content: center">
+          <div class="stat-row">
             <div class="history-name" style="line-height: 35px">昨日访问量：</div>
-            <div style="color:var(--maxLightRed);font-weight: bold;font-size: 30px;line-height: 35px">
+            <div class="stat-num">
               {{historyInfo.ip_count_yest}}
             </div>
           </div>
@@ -226,25 +226,40 @@
 
 <style scoped>
 
+  .stat-row {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  .stat-num {
+    color: var(--admin-primary);
+    font-weight: bold;
+    font-size: 30px;
+    line-height: 35px;
+  }
+
   .my-tag {
     width: 100%;
     text-align: left;
-    background: var(--lightYellow);
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
     border: none;
     height: 40px;
     line-height: 40px;
     font-size: 16px;
-    color: var(--black);
+    color: var(--admin-primary-dark);
+    border-radius: 10px;
+    padding-left: 14px;
   }
 
   .history-title {
     margin: 15px auto 15px;
     text-align: center;
     padding: 10px 20px;
-    background: var(--lightGreen);
+    background: var(--admin-gradient);
     color: var(--white);
     font-weight: bold;
-    border-radius: 5px;
+    border-radius: 999px;
     width: 150px;
   }
 
@@ -253,6 +268,7 @@
     font-weight: bold;
     margin: 0 10px 10px 0;
     text-align: center;
+    color: var(--admin-text);
   }
 
   .history-info {
